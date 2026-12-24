@@ -30,14 +30,14 @@ jobs:
           fetch-depth: 0
 
       - name: Trivy Filesystem Scan
-        uses: aquasecurity/trivy-action@v0.33.1
-        with:
-          scan-type: 'fs'
-          scan-ref: '.'
-          trivy-version: 'v0.65.0'
-          format: 'table'
-          exit-code: '1'
-          severity: 'HIGH,CRITICAL'
+        run: |
+         docker run --rm \
+         -v "$PWD:/workspace:ro" \
+         aquasec/trivy:0.65.0 \
+         fs --scanners vuln,secret \
+         --severity HIGH,CRITICAL \
+         --exit-code 1 \
+           /workspace
 
       - name: Gitleaks Secret Scan
         uses: gitleaks/gitleaks-action@v2
